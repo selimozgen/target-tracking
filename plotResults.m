@@ -5,7 +5,23 @@ cstring = 'bmkcy';
 
 %MSE is calculated for the duration of the existence of the track
 %h3 = figure;
-figure('units','normalized','outerposition',[0 0 1 1])
+% 1. Get the screen size coordinates: [left, bottom, width, height]
+screenSize = get(0, 'ScreenSize');
+screenWidth = screenSize(3);
+screenHeight = screenSize(4);
+
+% 2. Define your desired window size as a percentage of the screen
+% (e.g., 60% of screen width, 50% of screen height keeps it highly readable)
+figWidth = screenWidth * 0.40;
+figHeight = screenHeight * 0.35;
+
+% 3. Calculate center positioning so it doesn't spawn off-screen
+leftPos = (screenWidth - figWidth) / 2;
+bottomPos = (screenHeight - figHeight) / 2;
+
+% 4. Create and size the figure
+figure('Position', [leftPos, bottomPos, figWidth, figHeight]);
+
 %axis([0 10000 0 10000])
 %axis([0 3000 0 3000])
 axis([800 2800 0 2500])
