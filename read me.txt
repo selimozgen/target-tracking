@@ -1,0 +1,5 @@
+You should run mainFile.m
+The parameters are defined when they are needed. 
+In current scheme, you use the same data as used in the simulations. You can discard them by commenting.
+At the end of tracker cell, if you uncomment pause, you would observe the results in for each step.
+If you uncomment the end of track initiation, you would see tracker covariances when they are first built.
